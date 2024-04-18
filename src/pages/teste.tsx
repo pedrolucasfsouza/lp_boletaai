@@ -36,21 +36,15 @@ export default function Home() {
             
             
 
-            <Container className={`relative bg-yellow h-auto mt-24 mb-24`}>
-            <img src='http://localhost:3005/images/home-2.png' className="!w-48 h-48 absolute right-[40px] top-[-48px] !z-50"></img>
-
+            <Container className={`relative bg-red h-auto`}>
+            <img src='http://localhost:3005/images/home-2.png' className="!w-48 h-48 absolute md:right-[40px] top-[-48px] !z-50"></img>
+            <img src='http://localhost:3005/images/home-2.png' className="!w-48 h-48 absolute left-[40px] top-[-48px] !z-50"></img>
+            <img src='http://localhost:3005/backgrounds/home-4.png' className="absolute w-full h-full right-0 bottom-0" ></img>
             <Stack className="z-[100]"><Text>Arbitrary values
 If you need to use a one-off background-image value that doesn’t make sense to include in your theme, use square brackets to generate a property on the fly using any arbitrary value.Arbitrary values
 If you need to use a one-off background-image value that doesn’t make sense to include in your theme, use square brackets to generate a property on the fly using any arbitrary value.Arbitrary values
 If you need to use a one-off background-image value that doesn’t make sense to include in your theme, use square brackets to generate a property on the fly using any arbitrary value.Arbitrary values
 If you need to use a one-off background-image value that doesn’t make sense to include in your theme, use square brackets to generate a property on the fly using any arbitrary value.</Text></Stack>
-                <Box className="absolute bg-red w-24 h-24 z-40 bottom-[-20px] left-2">
-                    teste
-                </Box>
-
-                <Box className="absolute bg-green w-24 h-24 z-50 bottom-[-20px] right-2 ">
-                    teste
-                </Box>
 
                 
             </Container>
