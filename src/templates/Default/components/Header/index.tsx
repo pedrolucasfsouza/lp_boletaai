@@ -114,7 +114,7 @@ export function Header({}: HeaderProps) {
                         <Text
                           className={`h3-semibold-uppercase xl:!h-4 !text-white`}
                         >
-                          ACESSAR AGORA
+                          CRIAR CONTA GRÁTIS
                         </Text>
                       </Flex>
                     </Button>
@@ -180,7 +180,7 @@ export function Header({}: HeaderProps) {
                           <Text
                             className={`h3-semibold-uppercase xl:!h-4 !text-white`}
                           >
-                            ACESSAR AGORA
+                            CRIAR CONTA GRÁTIS
                           </Text>
                         </Flex>
                       </Button>

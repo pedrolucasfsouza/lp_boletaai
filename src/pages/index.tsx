@@ -166,7 +166,7 @@ export default function Home() {
                         <Text
                           className={`h3-semibold-uppercase xl:!h-4 !text-white`}
                         >
-                          ACESSAR AGORA
+                          CRIAR CONTA GRÁTIS
                         </Text>
                       </Flex>
                     </Button>
@@ -241,7 +241,7 @@ export default function Home() {
                             >
                                 Nosso algoritmo proprietário é capaz de sincronizar 100% a sua carteira. Ponto. Independente da complexidade das suas operações, o boleta.ai irá te entregar um retrato real dos seus investimentos.
                             </Text>
-                            <Button className={`!py-2 !h-max !px-6 !pr-6`}>
+                            <Button className={`!py-4 !h-max !px-8 !pr-10`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
                       >
@@ -249,7 +249,7 @@ export default function Home() {
                         <Text
                           className={`h3-semibold-uppercase xl:!h-4 !text-white`}
                         >
-                          ACESSAR AGORA
+                          CRIAR CONTA GRÁTIS
                         </Text>
                       </Flex>
                     </Button>
@@ -338,6 +338,7 @@ export default function Home() {
 
                                 Ofereceremos aos nossos usuários uma visão institucional de seus investimentos, para que possam tomar as melhores decisões.
                             </Text>
+                 
                   <Flex className="relative z-50">
                   <Button className={`!py-4 !h-max !px-8 !pr-10`}>
                       <Flex
@@ -429,8 +430,8 @@ export default function Home() {
                         </Text>
 
             <Link href={`https://app.boleta.ai/cadastro`}>
-              <Button className={`!px-6 !py-2 !text-[16px]`}>
-                Acessar Agora
+              <Button className={`!px-8 !py-4`}>
+                CRIAR CONTA GRÁTIS
                 <ArrowTopRight
                   className={`ml-4 xl:ml-12 scale-75 xl:scale-100`}
                 />
