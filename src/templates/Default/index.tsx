@@ -12,7 +12,8 @@ const Layout = React.lazy(() => {
 
 export function DefaultTemplate({children}: TemplateProps) {
     return (
-        <Suspense fallback={<FallbackLoader/>}>
+        // <Suspense fallback={<FallbackLoader/>}>
+            <Suspense>
             <Layout>
                 {children}
             </Layout>

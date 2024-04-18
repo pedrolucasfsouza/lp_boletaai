@@ -44,20 +44,20 @@ export default function Home() {
 
     const Element = useCallback(({title, description, image, tabletImage, mobileImage, black}: any) => {
       return (
-          <Container className={`relative xl:!pb-10   z-50`}>
+          <Container className={`relative xl:!pt-0 xl:!pb-12 z-50 `}>
               <Wrapper
                   className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center !flex-col gap-10 [&>div]:overflow-hidden`}>
                   <Flex
-                      className={`w-full z-50 gap-16 flex-col xl:flex-row ${black ? `bg-1` : `bg-white` } pb-0 px-6 pt-6 xl:px-16 xl:py-32 rounded-[24px] shadow-common relative`}>
+                      className={`w-full !shadow-rogerio z-50 gap-16 flex-col xl:flex-row ${black ? `bg-1` : `bg-1` } pb-0 px-6 pt-6 xl:px-16 xl:py-32 rounded-[24px]  relative`}>
                       <Stack spacing={16} className={`xl:w-[46%]`}>
                           <Box className={`bg-blue_primary w-max p-2 rounded-[16px]`}>
                               <img src={`/icons/darf-title.svg`} className={`w-[32px]`}/>
                           </Box>
-                          <Text className={`${black ? `!text-white` : `!text-gray_1` }  text-[28px] xl:text-[38px] font-semibold`} style={{
+                          <Text className={`${black ? `!text-white` : `!text-white` }  text-[28px] xl:text-[38px] font-semibold`} style={{
                               lineHeight: `111%`,
                               letterSpacing: `-4% `
                           }}>{title}</Text>
-                          <Text className={`${black ? `!text-gray_3` : `!text-gray_2` } inter text-[14px] xl:text-[16px] !mt-8`}>
+                          <Text className={`${black ? `!text-gray_3` : `!text-gray_3` } inter text-[14px] xl:text-[16px] !mt-8`}>
                               {description}
                           </Text>
                       </Stack>
@@ -82,7 +82,7 @@ export default function Home() {
               <Wrapper
                   className={`my-0  xl:my-auto items-start xl:items-center justify-start xl:justify-center !flex-col gap-10 [&>div]:overflow-hidden `}>
                   <Flex
-                      className={`w-full !shadow-white z-50 gap-16 flex-col xl:flex-row bg-1 pt-0 px-6 pb-6 xl:px-16 xl:py-32 rounded-[24px] relative justify-end`}>
+                      className={`w-full !shadow-rogerio z-50 gap-16 flex-col xl:flex-row bg-1 pt-0 px-6 pb-6 xl:px-16 xl:py-32 rounded-[24px] relative justify-end`}>
                       <Flex className={`justify-center items-center w-full xl:w-5/12 h-full xl:absolute left-0 bottom-0`}>
                           <Slide left>
                               <img
@@ -138,9 +138,10 @@ export default function Home() {
                                     <Text className={`!text-gray_3 inter h2-regular xl:text-[18px] max-w-[500px]`}>
                                         Somos a plataforma de gestão de ativos <b>mais precisa do mercado</b>, para que você tenha 100% de controle sobre sua carteira.
                                     </Text>
+                                    <Flex>
                                     <ArrowDown className={`scale-75 origin-top xl:scale-100 animate-bounce`}/>
 
-                                    
+                                    </Flex>
                                 </Flex>
 
                                 <Flex className="gap-4">
@@ -234,7 +235,7 @@ export default function Home() {
                                 Sua Carteira 100% sincronizada
                             </Text>
                             <Text
-                                className={`!text-gray_3 inter h2-regular xl:text-[16px] text-center xl:text-left`}
+                                className={`!text-gray_3 inter h2-regular xl:text-[20px] text-center xl:text-left`}
                             >
                                 Nosso algoritmo proprietário é capaz de sincronizar 100% a sua carteira. Ponto. Independente da complexidade das suas operações, o boleta.ai irá te entregar um retrato real dos seus investimentos.
                             </Text>
@@ -259,7 +260,7 @@ export default function Home() {
             </Container>
             <Container className="flex-col">
             <Text
-                                className={`text-[24px] pb-24 tracking-[-0.08rem] text-center font-semibold`}
+                                className={`text-[24px] pb-12 tracking-[-0.08rem] text-center font-semibold`}
                                 style={{
                                     lineHeight: `111%`,
                                 }}
@@ -301,7 +302,24 @@ export default function Home() {
                         tabletImage={`/images/nossos-servicos-2-tablet.png`}
                         image={`/images/nossos-servicos-2.png`}
                     />
+<Flex className=" self-center z-50">
+<Button className={`!py-4 !px-6 !pr-6 !h-max bg-transparent border-white `}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CONHEÇA MAIS NOSSOS SERVIÇOS
+                        </Text>
+                      </Flex>
+                    </Button>
+            </Flex>
             </Container>
+
+            
+            
             <Container baseClassName={`z-50`} className={`relative !pb-0 z-50 `}>
                 <Wrapper className={`items-center justify-center`}>
                     <img

@@ -55,14 +55,14 @@ export function Header({}: HeaderProps) {
     <>
       <Flex className={`w-full min-h-[60px] xl:min-h-[72px]`} />
       <Flex
-        className={`w-full bg-white !fixed ${
+        className={`w-full !bg-[#202637]/70 !fixed ${
           scrollPosition > 72 && `!bg-[#202637]/70 backdrop-blur`
         } ${
           isMedium && `!px-14`
         } p-4 xl:p-40 !py-4 z-[100] h-[60px] xl:h-[72px] transition-all top-0 left-0 ${
           isMenuOpen &&
           `!items-start ${
-            scrollPosition > 72 ? `!bg-[#202637]/70 backdrop-blur` : `!bg-white`
+            scrollPosition > 72 ? `!bg-[#202637]/70 backdrop-blur` : `!bg-[#202637]/70`
           } !h-[450px] z-[5000] rounded-b-xl`
         }`}
       >
@@ -88,7 +88,7 @@ export function Header({}: HeaderProps) {
                 className={`!max-w-max ${isMenuOpen && `!hidden`}`}
               >
                 <img
-                  src={"/logo-color.svg"}
+                  src={"/logo.svg"}
                   className={`w-[90px] min-w-[90px] xl:min-w-[120px] xl:w-[120px]`}
                 />
               </Link>
@@ -131,7 +131,7 @@ export function Header({}: HeaderProps) {
                           ? `white`
                           : !isMenuOpen
                           ? `#A4AABB`
-                          : `black`
+                          : `white`
                       }
                       direction="right"
                       onToggle={(open) => {
@@ -145,24 +145,21 @@ export function Header({}: HeaderProps) {
                   <Flex className={`items-center gap-8 [&>a]:min-w-max`}>
                     <Link
                       href={`/`}
-                      className={`h2-semibold-uppercase ${
-                        scrollPosition > 72 ? `!text-white` : `!text-gray_1`
+                      className={`h2-semibold-uppercase !text-white
                       } cursor-pointer`}
                     >
                       INÍCIO
                     </Link>
                     <Link
                       href={`/nossos-servicos`}
-                      className={`h2-semibold-uppercase ${
-                        scrollPosition > 72 ? `!text-white` : `!text-gray_1`
+                      className={`h2-semibold-uppercase !text-white
                       } cursor-pointer`}
                     >
                       NOSSO SERVIÇOS
                     </Link>
                     <Link
                       href={`/quem-somos`}
-                      className={`h2-semibold-uppercase ${
-                        scrollPosition > 72 ? `!text-white` : `!text-gray_1`
+                      className={`h2-semibold-uppercase !text-white
                       } cursor-pointer`}
                     >
                       QUEM SOMOS
@@ -196,15 +193,11 @@ export function Header({}: HeaderProps) {
                       }/login`}
                     >
                       <Flex
-                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-gray_1 ${
-                          scrollPosition > 72 ? `[&>svg>path]:!fill-white` : ``
-                        }`}
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:!fill-white`}
                       >
                         <LoginIcon />
                         <Text
-                          className={`h2-semibold-uppercase ${
-                            scrollPosition > 72 ? `!text-white` : `!text-gray_1`
-                          }`}
+                          className={`h2-semibold-uppercase !text-white`}
                         >
                           LOGIN
                         </Text>

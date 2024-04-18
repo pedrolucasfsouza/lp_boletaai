@@ -14,7 +14,8 @@ module.exports = {
         "common" : `0px 8px 40px rgba(0, 0, 0, 0.12)`,
         "blue_primary" : `0px 0px 10px #3239F4, 0px 4px 8px rgba(0, 0, 0, 0.1)`,
         "white": `0px 0px 16px rgba(255, 255, 255, 0.02)`,
-        "new": `0px 0px 16px rgba(255, 255, 255, 0.02)`
+        "new": `0px 0px 16px rgba(255, 255, 255, 0.02)`,
+        "rogerio": `0px 0px 16px rgba(164, 170, 187, 0.10)`
 
 
 

@@ -271,7 +271,6 @@ section #venus-trajectory
 {
     position: fixed;
     z-index: 98;
-
     width: 257.085px; /* ✑ non-proportional */
     height: 257.085px;
     /* ✑ revolution of venus: 224.667 days */
