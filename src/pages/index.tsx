@@ -177,10 +177,12 @@ export default function Home() {
                 </Wrapper>
             </Container>
             <Container className={`relative pt-12`}>
-                <Wrapper className={`items-center justify-center`}>
+                <Wrapper className={`items-center justify-center flex-col xl:flex-row`}>
+                  <div>
                 <SolarSystem />
+                </div>
                     <Flex
-                        className={`ml-96 z-50 gap-16 flex-col xl:flex-row justify-between`}
+                        className={`ml-0 xl:ml-96 z-50 gap-16 flex-col xl:flex-row justify-between`}
                     >
     
                         <Stack
@@ -316,6 +318,30 @@ export default function Home() {
                       </Flex>
                     </Button>
             </Flex>
+            </Container>
+
+            <Container className={`relative !pt-24  min-h-screen`}>
+                <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
+                    <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}  src={`/backgrounds/quem-somos-2.png`} />
+                    <img className={`absolute left-0 w-full h-full top-0 xl:hidden object-cover`}  src={`/backgrounds/quem-somos-2-mobile.png`} />
+                    <Slide left>
+                    <Flex className={`flex-1 w-full z-50 gap-16 flex-col xl:flex-row`}>
+
+                        <Stack spacing={40} className={`xl:w-5/12`}>
+                            <img src={`/icons/missao.svg`} className={`w-[60px]`} />
+                            <Text className={`text-[36px] xl:text-[38px] font-semibold`} style={{
+                                lineHeight: `111%`,
+                                letterSpacing: `-4% `
+                            }}>Missão.</Text>
+                            <Text className={`!text-white inter h2-regular xl:text-[16px]`}>
+                                Nossa plataforma tem como MISSÃO ser a <span className={`font-semibold`}>Central de Inteligência do Investidor</span>. Sabemos o quanto é importante tomar decisões assertivas na hora de investir o seu dinheiro, por isso, queremos facilitar e otimizar a forma como o investidor cuida dos seus investimentos. <br /> <br />
+
+                                Ofereceremos aos nossos usuários uma visão institucional de seus investimentos, para que possam tomar as melhores decisões.
+                            </Text>
+                        </Stack>
+                    </Flex>
+                    </Slide>
+                </Wrapper>
             </Container>
 
             
