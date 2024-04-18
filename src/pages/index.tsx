@@ -338,8 +338,25 @@ export default function Home() {
 
                                 Ofereceremos aos nossos usuários uma visão institucional de seus investimentos, para que possam tomar as melhores decisões.
                             </Text>
-                        </Stack>
+                  <Flex className="relative z-50">
+                  <Button className={`!py-4 !h-max !px-8 !pr-10`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CRIAR CONTA GRÁTIS
+                        </Text>
+                      </Flex>
+                    </Button>
                     </Flex>
+                        </Stack>
+                        
+                    </Flex>
+
+
                     </Slide>
                 </Wrapper>
             </Container>
