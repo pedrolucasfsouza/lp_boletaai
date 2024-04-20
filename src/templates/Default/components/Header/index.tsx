@@ -104,7 +104,7 @@ export function Header({}: HeaderProps) {
                     href={`${
                       process.env.REACT_APP_APP_URL ||
                       "https://dev.app.boleta.ai"
-                    }/fila-de-espera`}
+                    }/cadastro`}
                   >
                     <Button className={`!py-2 !h-max`}>
                       <Flex
@@ -170,7 +170,7 @@ export function Header({}: HeaderProps) {
                     <Link
                       href={`${
                         process.env.REACT_APP_APP_URL || "https://dev.app.boleta.ai"
-                      }/fila-de-espera`}
+                      }/cadastro`}
                     >
                       <Button className={`!py-2 !pr-6`}>
                         <Flex

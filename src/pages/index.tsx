@@ -305,6 +305,8 @@ export default function Home() {
                         image={`/images/nossos-servicos-2.png`}
                     />
 <Flex className=" self-center z-50">
+<Link href={`${process.env.REACT_APP_APP_URL || "https://dev.app.boleta.ai"}/nossos-servicos`}
+                    >
 <Button className={`!py-4 !px-6 !pr-6 !h-max bg-transparent border-white `}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
@@ -317,6 +319,7 @@ export default function Home() {
                         </Text>
                       </Flex>
                     </Button>
+                    </Link>
             </Flex>
             </Container>
 
@@ -325,7 +328,7 @@ export default function Home() {
                     <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}  src={`/backgrounds/quem-somos-2.png`} />
                     <img className={`absolute left-0 w-full h-full top-0 xl:hidden object-cover`}  src={`/backgrounds/quem-somos-2-mobile.png`} />
                     <Slide left>
-                    <Flex className={`flex-1 w-full z-50 gap-16 flex-col xl:flex-row`}>
+                    <Flex className={`flex-1 w-full z-10 gap-16 flex-col xl:flex-row`}>
 
                         <Stack spacing={40} className={`xl:w-5/12`}>
                             <img src={`/icons/missao.svg`} className={`w-[60px]`} />
@@ -339,8 +342,10 @@ export default function Home() {
                                 Ofereceremos aos nossos usuários uma visão institucional de seus investimentos, para que possam tomar as melhores decisões.
                             </Text>
                  
-                  <Flex className="relative z-50">
-                  <Button className={`!py-4 !h-max !px-8 !pr-10`}>
+                  <Flex className="!z-50">
+                  <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}
+                    >
+                  <Button className={`!py-4 !h-max !px-8 !pr-10 !z-50`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
                       >
@@ -352,6 +357,7 @@ export default function Home() {
                         </Text>
                       </Flex>
                     </Button>
+                    </Link>
                     </Flex>
                         </Stack>
                         
@@ -364,7 +370,7 @@ export default function Home() {
 
             
             
-            <Container baseClassName={`z-50`} className={`relative !pb-0 z-50 `}>
+            <Container baseClassName={`z-10`} className={`relative !pb-0 z-10 `}>
                 <Wrapper className={`items-center justify-center`}>
                     <img
                         className={`absolute left-0 w-full bottom-0 hidden xl:block`}

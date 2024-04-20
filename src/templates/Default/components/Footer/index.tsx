@@ -41,7 +41,6 @@ export function Footer() {
                                         <Link className={`text-white hover:text-blue_primary text-[14px] font-semibold`} href={`/nossos-servicos`} >Nossos serviços</Link>
                                         <Link className={`text-white hover:text-blue_primary text-[14px] font-semibold`} href={`/quem-somos`} >Quem somos</Link>
                                         <Link className={`text-white hover:text-blue_primary text-[14px] font-semibold min-w-max`} target={`_blank`} href={`${process.env.REACT_APP_APP_URL || "http://dev.app.boleta.ai" }/login`} >Acesso à plataforma</Link>
-                                        <Link className={`text-white hover:text-blue_primary text-[14px] font-semibold`} target={`_blank`} href={`${process.env.REACT_APP_APP_URL || "http://dev.app.boleta.ai" }/fila-de-espera`} >Solicite seu convite</Link>
                                     </SimpleGrid>
                                     <SimpleGrid spacing={16} columns={isMobile ? 2 : 1}>
                                         <Text className={`text-[12px] !text-gray_2 font-semibold col-span-2 xl:col-span-1`}>FALE COM A GENTE</Text>
