@@ -141,19 +141,19 @@ export default function Home() {
                                     </Flex>
                                 </Flex>
 
-                                <Flex className="gap-4">
-                      <Button className={`!py-2 !px-6 !pr-6 !h-max bg-transparent border-white`}>
+                                <Flex className="gap-4 ">
+                      {!isMobile ?  <Button className={`!py-2 !px-6 !pr-6 !h-max bg-transparent border-white`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
                       >
                         {<ArrowTopRight />}
                         <Text
-                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white `}
                         >
                           SAIBA MAIS
                         </Text>
                       </Flex>
-                    </Button>
+                    </Button> : <></>}
                     <Link href={`https://app.boleta.ai/cadastro`}>
                     <Button className={`!py-2 !h-max !px-6 !pr-6`}>
                       <Flex
@@ -305,7 +305,7 @@ export default function Home() {
                         image={`/images/nossos-servicos-2.png`}
                     />
 <Flex className=" self-center z-50">
-<Link href={` "https://boleta.ai/nossos-servicos`}
+<Link href={`/nossos-servicos`}
                     >
 <Button className={`!py-4 !px-6 !pr-6 !h-max bg-transparent border-white `}>
                       <Flex
