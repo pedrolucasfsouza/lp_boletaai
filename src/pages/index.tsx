@@ -305,7 +305,7 @@ export default function Home() {
                         image={`/images/nossos-servicos-2.png`}
                     />
 <Flex className=" self-center z-50">
-<Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}
+<Link href={` "https://boleta.ai/nossos-servicos`}
                     >
 <Button className={`!py-4 !px-6 !pr-6 !h-max bg-transparent border-white `}>
                       <Flex
