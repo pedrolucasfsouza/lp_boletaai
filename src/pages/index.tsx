@@ -6,9 +6,10 @@ import {Text} from "@/components/Text";
 import {Wrapper} from "@/components/Wrapper";
 import {useWindow} from "@/hooks/useWindow";
 import {DefaultTemplate} from "@/templates/Default";
-import {Flex, SimpleGrid, Stack} from "@chakra-ui/react";
+import {Box, Flex, SimpleGrid, Stack} from "@chakra-ui/react";
 import Slide from "react-reveal/Slide";
 import ArrowTopRight from "../../public/icons/arrow-right-top.svg";
+import ArrowDown from '../../public/icons/arrow-down.svg'
 import CoinsIcon from "../../public/icons/coins.svg";
 import DARFIcon from "../../public/icons/darf.svg";
 import GraphicIcon from "../../public/icons/graphics.svg";
@@ -16,6 +17,8 @@ import ContractIcon from "../../public/icons/oportunidades/contracts.svg";
 import MarginsIcon from "../../public/icons/oportunidades/margins.svg";
 import PerformanceIcon from "../../public/icons/oportunidades/performance.svg";
 import PeoplesIcon from "../../public/icons/peoples.svg";
+import { useCallback } from "react";
+import SolarSystem from "@/components/ViaLacteaAnimation";
 
 export default function Home() {
     const {isMobile, isMedium} = useWindow({
@@ -38,131 +41,212 @@ export default function Home() {
             </Flex>
         );
     };
+
+    const Element = useCallback(({title, description, image, tabletImage, mobileImage, black}: any) => {
+      return (
+          <Container className={`relative xl:!pt-0 xl:!pb-12 z-50 `}>
+              <Wrapper
+                  className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center !flex-col gap-10 [&>div]:overflow-hidden`}>
+                  <Flex
+                      className={`w-full !shadow-rogerio z-50 gap-16 flex-col xl:flex-row ${black ? `bg-1` : `bg-1` } pb-0 px-6 pt-6 xl:px-16 xl:py-32 rounded-[24px]  relative`}>
+                      <Stack spacing={16} className={`xl:w-[46%]`}>
+                          <Box className={`bg-blue_primary w-max p-2 rounded-[16px]`}>
+                              <img src={`/icons/darf-title.svg`} className={`w-[32px]`}/>
+                          </Box>
+                          <Text className={`${black ? `!text-white` : `!text-white` }  text-[28px] xl:text-[38px] font-semibold`} style={{
+                              lineHeight: `111%`,
+                              letterSpacing: `-4% `
+                          }}>{title}</Text>
+                          <Text className={`${black ? `!text-gray_3` : `!text-gray_3` } inter text-[14px] xl:text-[16px] !mt-8`}>
+                              {description}
+                          </Text>
+                      </Stack>
+                      <Flex className={`justify-center items-center w-full xl:w-5/12 h-full xl:absolute right-0 bottom-0`}>
+                          <Slide right>
+                              <img
+                                  src={isMedium ? tabletImage : isMobile ? mobileImage : image}
+                                  className={`xl:absolute right-0 bottom-0 max-h-full object-cover`}
+                              />
+                          </Slide>
+                      </Flex>
+                  </Flex>
+              </Wrapper>
+          </Container>
+      )
+  }, [isMedium, isMobile])
+
+
+  const ElementRTL = useCallback(({title, description, image, tabletImage, mobileImage}: any) => {
+      return (
+          <Container className={`relative xl:!pt-0 xl:!pb-12 z-50 `}>
+              <Wrapper
+                  className={`my-0  xl:my-auto items-start xl:items-center justify-start xl:justify-center !flex-col gap-10 [&>div]:overflow-hidden `}>
+                  <Flex
+                      className={`w-full !shadow-rogerio z-50 gap-16 flex-col xl:flex-row bg-1 pt-0 px-6 pb-6 xl:px-16 xl:py-32 rounded-[24px] relative justify-end`}>
+                      <Flex className={`justify-center items-center w-full xl:w-5/12 h-full xl:absolute left-0 bottom-0`}>
+                          <Slide left>
+                              <img
+                                  src={isMedium ? tabletImage : isMobile ? mobileImage : image}
+                                  className={`xl:absolute left-0 top-0 xl:max-h-full object-cover`}
+                              />
+                          </Slide>
+                      </Flex>
+                      <Stack spacing={16} className={`xl:w-[46%]`}>
+                          <Box className={`bg-blue_primary w-max p-2 rounded-[16px]`}>
+                              <img src={`/icons/graphics.svg`} className={`w-[32px]`}/>
+                          </Box>
+                          <Text className={`!text-white text-[28px] xl:text-[38px] font-semibold`} style={{
+                              lineHeight: `111%`,
+                              letterSpacing: `-4% `
+                          }}>{title}</Text>
+                          <Text className={`!text-gray_3 inter text-[14px] xl:text-[16px] !mt-8`}>
+                              {description}
+                          </Text>
+                      </Stack>
+                  </Flex>
+              </Wrapper>
+          </Container>
+      )
+  }, [isMedium, isMobile])
     return (
         <DefaultTemplate>
-            <Container className={`relative !pt-24`}>
-                <Wrapper className={`items-center justify-center`}>
-                    <img
-                        className={`absolute left-0 w-full top-0 hidden xl:block`}
-                        src={`/backgrounds/home-1.png`}
-                    />
-                    <img
-                        className={`absolute left-0 w-full top-0 xl:hidden`}
-                        src={`/backgrounds/home-1-mobile.png`}
-                    />
-                    <Flex className={`flex-1 w-full z-50 gap-16 flex-col xl:flex-row`}>
-                        <Flex className={`flex-1`}>
-                            <Slide left>
-                                <Stack spacing={40} className={`flex-1`}>
-                                    <img
-                                        src={"/icons/b3.svg"}
-                                        className={`w-[140px] xl:w-[140px]`}
-                                    />
-                                    <Text
-                                        className={`text-[30px] tracking-[-0.1rem] xl:tracking-[-0.2rem] xl:text-[44px] font-semibold`}
-                                        style={{
-                                            lineHeight: `111%`,
-                                        }}
-                                    >
-                                        Que tal ter sua DARF calculada automaticamente, sem pagar
-                                        por isso?
-                                    </Text>
-                                    <Text
-                                        className={`!text-gray_3 leading-[165%] inter h2-regular xl:text-[16px]`}
-                                    >
-                                        O Boleta.ai é a central de inteligência do investidor.
-                                        Oferecemos as mesmas tecnologias usadas pelos grandes
-                                        players do mercado financeiro, com integração direta na B3.
-                                    </Text>
-                                </Stack>
-                            </Slide>
-                        </Flex>
-                        <Stack
-                            className={`flex-1 ${
-                                isMedium && `w-8/12 mx-auto`
-                            } min-w-6/12 my-auto`}
-                        >
-                            <img src={"/images/home-1.png"} className={`w-full`}/>
-                        </Stack>
-                    </Flex>
-                </Wrapper>
-            </Container>
-            <Container className={`relative !pt-0 `} baseClassName={`z-[60]`}>
-                <Wrapper className={`items-center justify-center`}>
-                    <Flex className={`flex-1 w-full gap-16 flex-col xl:flex-row`}>
-                        <Stack spacing={40} className={`flex-1 items-center`}>
-                            <Slide left>
-                                <SimpleGrid
-                                    columns={isMedium ? 2 : isMobile ? 1 : 3}
-                                    className={`flex-1 w-full gap-3`}
-                                >
-                                    <Link href={`/nossos-servicos`}>
-                                        <OpportunityItem
-                                            title={`Cálculo de DARF`}
-                                            icon={<DARFIcon/>}
-                                        />
-                                    </Link>
-                                    <Link href={`/nossos-servicos`}>
-                                        <OpportunityItem
-                                            title={`Visão geral dos investimentos`}
-                                            icon={<CoinsIcon/>}
-                                        />
-                                    </Link>
-                                    <Link href={`/nossos-servicos`}>
-                                        <OpportunityItem
-                                            title={`Relatório de Rentabilidade`}
-                                            icon={<GraphicIcon/>}
-                                        />
-                                    </Link>
-                                    <Link href={`/nossos-servicos`}>
-                                        <OpportunityItem
-                                            title={`Cálculo de Performance`}
-                                            icon={<PerformanceIcon/>}
-                                        />
-                                    </Link>
-                                    <Link href={`/nossos-servicos`}>
-                                        <OpportunityItem
-                                            title={`Margens e Garantias`}
-                                            icon={<MarginsIcon/>}
-                                        />
-                                    </Link>
-                                    <Link href={`/nossos-servicos`}>
-                                        <OpportunityItem
-                                            title={`Contratos e Aluguéis`}
-                                            icon={<ContractIcon/>}
-                                        />
-                                    </Link>
-                                </SimpleGrid>
-                            </Slide>
-                            <Text
-                                className={`text-[24px] tracking-[-0.08rem] text-center font-semibold`}
-                                style={{
-                                    lineHeight: `111%`,
-                                }}
-                            >
-                                Bem-vindo! Há um universo de possibilidades.
-                            </Text>
+            {isMobile ?              
+            <Container className={`relative !pt-6 xl:pt-24 min-h-screen z-50`}>
+                <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
+                    <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}
+                         src={`/backgrounds/nossos-servicos-1.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 ${isMedium && `!hidden`} xl:hidden `}
+                         src={`/backgrounds/nossos-servicos-1-mobile.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[1] ${!isMedium && `!hidden`} `}
+                         src={`/backgrounds/nossos-servicos-1-tablet.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[2] ${!isMedium && `!hidden`} `}
+                         src={`/backgrounds/quem-somos-5.png`}/>
+                    <Slide left>
+                        <Flex className={`flex-1 w-full z-50 gap-2 flex-col-reverse xl:flex-row`}>
+                            <Stack spacing={isMobile ? 32 : 40} className={`z-50`}>
+                            {/* <Text className={`h1-semibold !text-blue_primary`}>100% PRECISÃO</Text> */}
+                            <img src={"/icons/b3.svg"} className={`w-[140px] xl:w-[140px]`}/>
 
-                            <Link href={`/nossos-servicos`} className={`!mt-6 z-[60]`}>
-                                <Button className={`!px-6 !py-2 h-max !text-[16px] `}>
-                                    Conheça nossos serviços{" "}
-                                    <ArrowTopRight
-                                        className={`ml-4 xl:ml-12 scale-75 xl:scale-100`}
-                                    />
-                                </Button>
-                            </Link>
-                            {/*<Link href={`/`} className={`text-center text-blue_primary inter hidden xl:flex [&>svg>path]:fill-blue_primary`}>*/}
-                            {/*    Faça parte desse universo. <ArrowTopRight className={`scale-75 xl:scale-100`} />*/}
-                            {/*</Link>*/}
-                        </Stack>
+                                <Text className={`text-[30px] xl:text-[44px] font-semibold max-w-[500px]`} style={{
+                                    lineHeight: `111%`,
+                                    letterSpacing: `-4% `
+                                }}>A sua central de inteligência para seus investimentos na bolsa</Text>
+                                <Flex className={`gap-4 cursor-pointer items-center`}
+                                     >
+                                    <Text className={`!text-gray_3 inter h2-regular xl:text-[18px] max-w-[500px]`}>
+                                        Somos a plataforma de gestão de ativos <b>mais precisa do mercado</b>, para que você tenha 100% de controle sobre sua carteira.
+                                    </Text>
+                                    <Flex>
+                                    <ArrowDown className={`scale-75 origin-top xl:scale-100 animate-bounce`}/>
+
+                                    </Flex>
+                                </Flex>
+
+                                <Flex className="gap-4">
+                      <Button className={`!py-2 !px-6 !pr-6 !h-max bg-transparent border-white`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          SAIBA MAIS
+                        </Text>
+                      </Flex>
+                    </Button>
+
+                    <Button className={`!py-2 !h-max !px-6 !pr-6`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CRIAR CONTA GRÁTIS
+                        </Text>
+                      </Flex>
+                    </Button>
                     </Flex>
+                            </Stack>
+                        </Flex>
+                    </Slide>
                 </Wrapper>
-            </Container>
-            <Container className={`relative xl:!py-0`}>
-                <Wrapper className={`items-center justify-center`}>
+            </Container> :
+            
+            <Container className={`relative !pt-6 xl:pt-24 min-h-screen z-50`}>
+                <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
+                    <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}
+                         src={`/backgrounds/nossos-servicos-1.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 ${isMedium && `!hidden`} xl:hidden `}
+                         src={`/backgrounds/nossos-servicos-1-mobile.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[1] ${!isMedium && `!hidden`} `}
+                         src={`/backgrounds/nossos-servicos-1-tablet.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[2] ${!isMedium && `!hidden`} `}
+                         src={`/backgrounds/quem-somos-5.png`}/>
+                    <Slide left>
+                        <Flex className={`flex-1 w-full z-50 gap-2 flex-col-reverse xl:flex-row`}>
+                            <Stack spacing={isMobile ? 32 : 40} className={`z-50`}>
+                            {/* <Text className={`h1-semibold !text-blue_primary`}>100% PRECISÃO</Text> */}
+                            <img src={"/icons/b3.svg"} className={`w-[140px] xl:w-[140px]`}/>
+
+                                <Text className={`text-[30px] xl:text-[44px] font-semibold max-w-[500px]`} style={{
+                                    lineHeight: `111%`,
+                                    letterSpacing: `-4% `
+                                }}>A sua central de inteligência para seus investimentos na bolsa</Text>
+                                <Flex className={`gap-4 cursor-pointer items-center`}
+                                     >
+                                    <Text className={`!text-gray_3 inter h2-regular xl:text-[18px] max-w-[500px]`}>
+                                        Somos a plataforma de gestão de ativos <b>mais precisa do mercado</b>, para que você tenha 100% de controle sobre sua carteira.
+                                    </Text>
+                                    <Flex>
+                                    <ArrowDown className={`scale-75 origin-top xl:scale-100 animate-bounce`}/>
+
+                                    </Flex>
+                                </Flex>
+
+                                <Flex className="gap-4">
+                      <Button className={`!py-2 !px-6 !pr-6 !h-max bg-transparent border-white`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          SAIBA MAIS
+                        </Text>
+                      </Flex>
+                    </Button>
+
+                    <Button className={`!py-2 !h-max !px-6 !pr-6`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CRIAR CONTA GRÁTIS
+                        </Text>
+                      </Flex>
+                    </Button>
+                    </Flex>
+                            </Stack>
+                        </Flex>
+                    </Slide>
+                </Wrapper>
+            </Container>}
+            <Container className={`relative pt-12`}>
+                <Wrapper className={`items-center justify-center flex-col xl:flex-row`}>
+                  <div>
+                <SolarSystem />
+                </div>
                     <Flex
-                        className={`flex-1 w-full z-50 gap-16 flex-col xl:flex-row justify-between`}
+                        className={`ml-0 xl:ml-96 z-50 gap-16 flex-col xl:flex-row justify-between`}
                     >
+    
                         <Stack
                             spacing={isMobile ? 16 : 40}
                             className={`flex-1 justify-center xl:items-start items-center`}
@@ -181,13 +265,56 @@ export default function Home() {
                                 Todas as corretoras em um só lugar.
                             </Text>
                             <Text
-                                className={`!text-gray_3 inter h2-regular xl:text-[16px] text-center xl:text-left`}
+                                className={`!text-gray_3 inter h2-regular xl:text-[20px] text-center xl:text-left`}
                             >
-                                Conecte-se ao universo dos investimentos de uma forma
-                                revolucionária. Uma experiência <b>única</b> para os
-                                investidores que buscam uma plataforma inovadora, inteligente e
-                                intuitiva.
+                                Esqueça a necessidade de acessar varias corretoras para manter a sua carteira em dia. Nossa inteligência de dados reúne tudo em um só lugar, com máxima precisão.
                             </Text>
+                        </Stack>
+                        
+                    </Flex>
+                </Wrapper>
+            </Container>
+            <Container className={`relative xl:!py-0`}>
+                <Wrapper className={`items-center justify-center`}>
+                  
+                    <Flex
+                        className={`flex-1 w-full z-50 gap-16 flex-col xl:flex-row justify-between`}
+                    >
+                          
+                        <Stack
+                            spacing={isMobile ? 16 : 40}
+                            className={`flex-1 justify-center xl:items-start items-center`}
+                        >
+                            <Flex
+                                className={`w-12 h-12 bg-blue_primary rounded-[12px] justify-center items-center`}
+                            >
+                                <PeoplesIcon/>
+                            </Flex>
+                            <Text
+                                className={`text-[24px] tracking-[-0.12rem] xl:text-[34px] !mt-4 text-center xl:text-left font-semibold`}
+                                style={{
+                                    lineHeight: `111%`,
+                                }}
+                            >
+                                Sua Carteira 100% sincronizada
+                            </Text>
+                            <Text
+                                className={`!text-gray_3 inter h2-regular xl:text-[20px] text-center xl:text-left`}
+                            >
+                                Nosso algoritmo proprietário é capaz de sincronizar 100% a sua carteira. Ponto. Independente da complexidade das suas operações, o boleta.ai irá te entregar um retrato real dos seus investimentos.
+                            </Text>
+                            <Button className={`!py-4 !h-max !px-8 !pr-10`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CRIAR CONTA GRÁTIS
+                        </Text>
+                      </Flex>
+                    </Button>
                         </Stack>
                         <Stack className={`flex-1 min-w-5/12 mx-auto max-w-[470px]`}>
                             <img src={"/images/home-2.png"} className={`w-full`}/>
@@ -195,10 +322,121 @@ export default function Home() {
                     </Flex>
                 </Wrapper>
             </Container>
-            <Container baseClassName={`z-50`} className={`relative !pb-0 z-50 `}>
+            <Container className="flex-col">
+            <Text
+                                className={`text-[24px] pb-12 tracking-[-0.08rem] text-center font-semibold`}
+                                style={{
+                                    lineHeight: `111%`,
+                                }}
+                            >
+                                Bem-vindo! Há um universo de possibilidades.
+                            </Text>
+        <ElementRTL
+                        title={`Visão geral dos investimentos`}
+                        description={<>
+                            Com o boleta.ai, você tem uma visão completa e detalhada de todos os seus investimentos.
+                            Nossa plataforma mostra para você em um único lugar todas as informações importantes
+                            sobre suas aplicações financeiras.
+                        </>}
+                        mobileImage={`/images/nossos-servicos-2-mobile.png`}
+                        tabletImage={`/images/nossos-servicos-2-tablet.png`}
+                        image={`/images/nossos-servicos-2.png`}
+                    />
+
+<Element
+                title={`Cálculo de DARF`}
+                description={<>
+                    Nós sabemos que a declaração do Imposto de Renda pode ser um verdadeiro pesadelo para
+                    muitos investidores. Por isso, <span className={`font-semibold`}>oferecemos um serviço completo de cálculo de DARF</span>,
+                    que vai ajudar você a declarar seus investimentos de forma correta e sem dor de cabeça.
+                </>}
+                mobileImage={`/images/nossos-servicos-1-mobile.png`}
+                tabletImage={`/images/nossos-servicos-1-tablet.png`}
+                image={`/images/nossos-servicos-1.png`}
+            />
+
+<ElementRTL
+                        title={`Calculo IRPF`}
+                        description={<>
+                            Com o boleta.ai, você tem uma visão completa e detalhada de todos os seus investimentos.
+                            Nossa plataforma mostra para você em um único lugar todas as informações importantes
+                            sobre suas aplicações financeiras.
+                        </>}
+                        mobileImage={`/images/nossos-servicos-2-mobile.png`}
+                        tabletImage={`/images/nossos-servicos-2-tablet.png`}
+                        image={`/images/nossos-servicos-2.png`}
+                    />
+<Flex className=" self-center z-50">
+<Link href={`${process.env.REACT_APP_APP_URL || "https://dev.app.boleta.ai"}/nossos-servicos`}
+                    >
+<Button className={`!py-4 !px-6 !pr-6 !h-max bg-transparent border-white `}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CONHEÇA MAIS NOSSOS SERVIÇOS
+                        </Text>
+                      </Flex>
+                    </Button>
+                    </Link>
+            </Flex>
+            </Container>
+
+            <Container className={`relative !pt-24  min-h-screen z-50`}>
+              
+                <Wrapper className={`my-0 !z-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center `}>
+                    <img className={`absolute z-0 left-0 w-full h-full top-0 hidden xl:block object-cover`}  src={`/backgrounds/quem-somos-2.png`} />
+                    <img className={`absolute left-0 w-full h-full top-0 xl:hidden object-cover`}  src={`/backgrounds/quem-somos-2-mobile.png`} />
+                    <Slide left>
+                    <Flex className={`flex-1 w-full z-50 gap-16 flex-col xl:flex-row`}>
+
+                        <Stack spacing={40} className={`xl:w-5/12`}>
+                            <img src={`/icons/missao.svg`} className={`w-[60px]`} />
+                            <Text className={`text-[36px] xl:text-[38px] font-semibold`} style={{
+                                lineHeight: `111%`,
+                                letterSpacing: `-4% `
+                            }}>Missão.</Text>
+                            <Text className={`!text-white inter h2-regular xl:text-[16px]`}>
+                                Nossa plataforma tem como MISSÃO ser a <span className={`font-semibold`}>Central de Inteligência do Investidor</span>. Sabemos o quanto é importante tomar decisões assertivas na hora de investir o seu dinheiro, por isso, queremos facilitar e otimizar a forma como o investidor cuida dos seus investimentos. <br /> <br />
+
+                                Ofereceremos aos nossos usuários uma visão institucional de seus investimentos, para que possam tomar as melhores decisões.
+                            </Text>
+                 
+                  <Flex className="!z-50">
+                  <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
+                  <Button style={{zIndex: 6500}} className={`!py-4 !h-max !px-8 !pr-10 !z-50`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CRIAR CONTA GRÁTIS
+                        </Text>
+                      </Flex>
+                    </Button>
+                    </Link>
+                    </Flex>
+                    
+                        </Stack>
+                        
+                    </Flex>
+
+
+                    </Slide>
+                </Wrapper>
+            </Container>
+
+            
+            
+            <Container baseClassName={`z-10`} className={`relative !pb-0 z-10 `}>
                 <Wrapper className={`items-center justify-center`}>
-                    <img
-                        className={`absolute left-0 w-full bottom-0 hidden xl:block`}
+                    <img  
+                        className={`absolute z-0 left-0 w-full bottom-0 hidden xl:block`}
                         src={`/backgrounds/home-2.png`}
                     />
                     <img
@@ -260,9 +498,9 @@ export default function Home() {
               </span>
                         </Text>
 
-            <Link href={`https://app.boleta.ai/fila-de-espera`}>
-              <Button className={`!px-6 !py-2 !text-[16px]`}>
-                Solicite seu convite{" "}
+            <Link href={`https://app.boleta.ai/cadastro`}>
+              <Button className={`!px-8 !py-4`}>
+                CRIAR CONTA GRÁTIS
                 <ArrowTopRight
                   className={`ml-4 xl:ml-12 scale-75 xl:scale-100`}
                 />
