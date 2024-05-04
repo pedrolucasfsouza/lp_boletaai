@@ -155,7 +155,7 @@ export default function Home() {
                         </Text>
                       </Flex>
                     </Button>
-
+                    <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
                     <Button className={`!py-2 !h-max !px-6 !pr-6`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
@@ -168,6 +168,7 @@ export default function Home() {
                         </Text>
                       </Flex>
                     </Button>
+                    </Link>
                     </Flex>
                             </Stack>
                         </Flex>
@@ -220,6 +221,7 @@ export default function Home() {
                       </Flex>
                     </Button>
 
+                    <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
                     <Button className={`!py-2 !h-max !px-6 !pr-6`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
@@ -232,6 +234,7 @@ export default function Home() {
                         </Text>
                       </Flex>
                     </Button>
+                    </Link>
                     </Flex>
                             </Stack>
                         </Flex>
@@ -303,7 +306,8 @@ export default function Home() {
                             >
                                 Nosso algoritmo proprietário é capaz de sincronizar 100% a sua carteira. Ponto. Independente da complexidade das suas operações, o boleta.ai irá te entregar um retrato real dos seus investimentos.
                             </Text>
-                            <Button className={`!py-4 !h-max !px-8 !pr-10`}>
+                            <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
+                    <Button className={`!py-2 !h-max !px-6 !pr-6`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
                       >
@@ -315,6 +319,7 @@ export default function Home() {
                         </Text>
                       </Flex>
                     </Button>
+                    </Link>
                         </Stack>
                         <Stack className={`flex-1 min-w-5/12 mx-auto max-w-[470px]`}>
                             <img src={"/images/home-2.png"} className={`w-full`}/>
@@ -367,7 +372,7 @@ export default function Home() {
                         image={`/images/nossos-servicos-2.png`}
                     />
 <Flex className=" self-center z-50">
-<Link href={`${process.env.REACT_APP_APP_URL || "https://dev.app.boleta.ai"}/nossos-servicos`}
+<Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}
                     >
 <Button className={`!py-4 !px-6 !pr-6 !h-max bg-transparent border-white `}>
                       <Flex
