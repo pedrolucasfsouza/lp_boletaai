@@ -110,8 +110,7 @@ export default function Home() {
   }, [isMedium, isMobile])
     return (
         <DefaultTemplate>
-            {isMobile ?              
-            <Container className={`relative !pt-6 xl:pt-24 min-h-screen z-50`}>
+             <Container className={`relative !pt-6 xl:pt-24  ${isMobile ? `min-h-[800px]` : `min-h-screen`} z-50`}>
                 <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
                     <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}
                          src={`/backgrounds/nossos-servicos-1.png`}/>
@@ -155,7 +154,7 @@ export default function Home() {
                         </Text>
                       </Flex>
                     </Button>
-                    <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
+                    <Link href={`https://app.boleta.ai/cadastro`}>
                     <Button className={`!py-2 !h-max !px-6 !pr-6`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
@@ -174,73 +173,7 @@ export default function Home() {
                         </Flex>
                     </Slide>
                 </Wrapper>
-            </Container> :
-            
-            <Container className={`relative !pt-6 xl:pt-24 min-h-screen z-50`}>
-                <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
-                    <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}
-                         src={`/backgrounds/nossos-servicos-1.png`}/>
-                    <img className={`absolute left-0 w-full h-auto bottom-0 ${isMedium && `!hidden`} xl:hidden `}
-                         src={`/backgrounds/nossos-servicos-1-mobile.png`}/>
-                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[1] ${!isMedium && `!hidden`} `}
-                         src={`/backgrounds/nossos-servicos-1-tablet.png`}/>
-                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[2] ${!isMedium && `!hidden`} `}
-                         src={`/backgrounds/quem-somos-5.png`}/>
-                    <Slide left>
-                        <Flex className={`flex-1 w-full z-50 gap-2 flex-col-reverse xl:flex-row`}>
-                            <Stack spacing={isMobile ? 32 : 40} className={`z-50`}>
-                            {/* <Text className={`h1-semibold !text-blue_primary`}>100% PRECISÃO</Text> */}
-                            <img src={"/icons/b3.svg"} className={`w-[140px] xl:w-[140px]`}/>
-
-                                <Text className={`text-[30px] xl:text-[44px] font-semibold max-w-[500px]`} style={{
-                                    lineHeight: `111%`,
-                                    letterSpacing: `-4% `
-                                }}>A sua central de inteligência para seus investimentos na bolsa</Text>
-                                <Flex className={`gap-4 cursor-pointer items-center`}
-                                     >
-                                    <Text className={`!text-gray_3 inter h2-regular xl:text-[18px] max-w-[500px]`}>
-                                        Somos a plataforma de gestão de ativos <b>mais precisa do mercado</b>, para que você tenha 100% de controle sobre sua carteira.
-                                    </Text>
-                                    <Flex>
-                                    <ArrowDown className={`scale-75 origin-top xl:scale-100 animate-bounce`}/>
-
-                                    </Flex>
-                                </Flex>
-
-                                <Flex className="gap-4">
-                      <Button className={`!py-2 !px-6 !pr-6 !h-max bg-transparent border-white`}>
-                      <Flex
-                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
-                      >
-                        {<ArrowTopRight />}
-                        <Text
-                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
-                        >
-                          SAIBA MAIS
-                        </Text>
-                      </Flex>
-                    </Button>
-
-                    <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
-                    <Button className={`!py-2 !h-max !px-6 !pr-6`}>
-                      <Flex
-                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
-                      >
-                        {<ArrowTopRight />}
-                        <Text
-                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
-                        >
-                          CRIAR CONTA GRÁTIS
-                        </Text>
-                      </Flex>
-                    </Button>
-                    </Link>
-                    </Flex>
-                            </Stack>
-                        </Flex>
-                    </Slide>
-                </Wrapper>
-            </Container>}
+            </Container>
             <Container className={`relative pt-12`}>
                 <Wrapper className={`items-center justify-center flex-col xl:flex-row`}>
                   <div>
@@ -306,7 +239,7 @@ export default function Home() {
                             >
                                 Nosso algoritmo proprietário é capaz de sincronizar 100% a sua carteira. Ponto. Independente da complexidade das suas operações, o boleta.ai irá te entregar um retrato real dos seus investimentos.
                             </Text>
-                            <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
+                            <Link href={`https://app.boleta.ai/cadastro`}>
                     <Button className={`!py-2 !h-max !px-6 !pr-6`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
