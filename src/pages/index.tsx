@@ -110,7 +110,8 @@ export default function Home() {
   }, [isMedium, isMobile])
     return (
         <DefaultTemplate>
-             <Container className={`relative !pt-6 xl:pt-24  min-h-screen z-50`}>
+            {isMobile ?              
+            <Container className={`relative !pt-6 xl:pt-24 min-h-screen z-50`}>
                 <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
                     <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}
                          src={`/backgrounds/nossos-servicos-1.png`}/>
@@ -124,11 +125,8 @@ export default function Home() {
                         <Flex className={`flex-1 w-full z-50 gap-2 flex-col-reverse xl:flex-row`}>
                             <Stack spacing={isMobile ? 32 : 40} className={`z-50`}>
                             {/* <Text className={`h1-semibold !text-blue_primary`}>100% PRECISÃO</Text> */}
-                            <img
-                                        src={"/icons/b3.svg"}
-                                        className={`w-[140px] xl:w-[140px]`}
-                                    />
-                          
+                            <img src={"/icons/b3.svg"} className={`w-[140px] xl:w-[140px]`}/>
+
                                 <Text className={`text-[30px] xl:text-[44px] font-semibold max-w-[500px]`} style={{
                                     lineHeight: `111%`,
                                     letterSpacing: `-4% `
@@ -175,7 +173,71 @@ export default function Home() {
                         </Flex>
                     </Slide>
                 </Wrapper>
-            </Container>
+            </Container> :
+            
+            <Container className={`relative !pt-6 xl:pt-24 min-h-screen z-50`}>
+                <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
+                    <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}
+                         src={`/backgrounds/nossos-servicos-1.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 ${isMedium && `!hidden`} xl:hidden `}
+                         src={`/backgrounds/nossos-servicos-1-mobile.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[1] ${!isMedium && `!hidden`} `}
+                         src={`/backgrounds/nossos-servicos-1-tablet.png`}/>
+                    <img className={`absolute left-0 w-full h-auto bottom-0 -z-[2] ${!isMedium && `!hidden`} `}
+                         src={`/backgrounds/quem-somos-5.png`}/>
+                    <Slide left>
+                        <Flex className={`flex-1 w-full z-50 gap-2 flex-col-reverse xl:flex-row`}>
+                            <Stack spacing={isMobile ? 32 : 40} className={`z-50`}>
+                            {/* <Text className={`h1-semibold !text-blue_primary`}>100% PRECISÃO</Text> */}
+                            <img src={"/icons/b3.svg"} className={`w-[140px] xl:w-[140px]`}/>
+
+                                <Text className={`text-[30px] xl:text-[44px] font-semibold max-w-[500px]`} style={{
+                                    lineHeight: `111%`,
+                                    letterSpacing: `-4% `
+                                }}>A sua central de inteligência para seus investimentos na bolsa</Text>
+                                <Flex className={`gap-4 cursor-pointer items-center`}
+                                     >
+                                    <Text className={`!text-gray_3 inter h2-regular xl:text-[18px] max-w-[500px]`}>
+                                        Somos a plataforma de gestão de ativos <b>mais precisa do mercado</b>, para que você tenha 100% de controle sobre sua carteira.
+                                    </Text>
+                                    <Flex>
+                                    <ArrowDown className={`scale-75 origin-top xl:scale-100 animate-bounce`}/>
+
+                                    </Flex>
+                                </Flex>
+
+                                <Flex className="gap-4">
+                      <Button className={`!py-2 !px-6 !pr-6 !h-max bg-transparent border-white`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          SAIBA MAIS
+                        </Text>
+                      </Flex>
+                    </Button>
+
+                    <Button className={`!py-2 !h-max !px-6 !pr-6`}>
+                      <Flex
+                        className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
+                      >
+                        {<ArrowTopRight />}
+                        <Text
+                          className={`h3-semibold-uppercase xl:!h-4 !text-white`}
+                        >
+                          CRIAR CONTA GRÁTIS
+                        </Text>
+                      </Flex>
+                    </Button>
+                    </Flex>
+                            </Stack>
+                        </Flex>
+                    </Slide>
+                </Wrapper>
+            </Container>}
             <Container className={`relative pt-12`}>
                 <Wrapper className={`items-center justify-center flex-col xl:flex-row`}>
                   <div>
@@ -323,12 +385,13 @@ export default function Home() {
             </Flex>
             </Container>
 
-            <Container className={`relative !pt-24  min-h-screen`}>
-                <Wrapper className={`my-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center`}>
-                    <img className={`absolute left-0 w-full h-full top-0 hidden xl:block object-cover`}  src={`/backgrounds/quem-somos-2.png`} />
+            <Container className={`relative !pt-24  min-h-screen z-50`}>
+              
+                <Wrapper className={`my-0 !z-0 xl:my-auto items-start xl:items-center justify-start xl:justify-center `}>
+                    <img className={`absolute z-0 left-0 w-full h-full top-0 hidden xl:block object-cover`}  src={`/backgrounds/quem-somos-2.png`} />
                     <img className={`absolute left-0 w-full h-full top-0 xl:hidden object-cover`}  src={`/backgrounds/quem-somos-2-mobile.png`} />
                     <Slide left>
-                    <Flex className={`flex-1 w-full z-10 gap-16 flex-col xl:flex-row`}>
+                    <Flex className={`flex-1 w-full z-50 gap-16 flex-col xl:flex-row`}>
 
                         <Stack spacing={40} className={`xl:w-5/12`}>
                             <img src={`/icons/missao.svg`} className={`w-[60px]`} />
@@ -343,9 +406,8 @@ export default function Home() {
                             </Text>
                  
                   <Flex className="!z-50">
-                  <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}
-                    >
-                  <Button className={`!py-4 !h-max !px-8 !pr-10 !z-50`}>
+                  <Link href={`${process.env.REACT_APP_APP_URL || "https://dev.boleta.ai"}/nossos-servicos`}>
+                  <Button style={{zIndex: 6500}} className={`!py-4 !h-max !px-8 !pr-10 !z-50`}>
                       <Flex
                         className={`items-center gap-2 cursor-pointer [&>svg>path]:fill-white`}
                       >
@@ -359,6 +421,7 @@ export default function Home() {
                     </Button>
                     </Link>
                     </Flex>
+                    
                         </Stack>
                         
                     </Flex>
@@ -372,8 +435,8 @@ export default function Home() {
             
             <Container baseClassName={`z-10`} className={`relative !pb-0 z-10 `}>
                 <Wrapper className={`items-center justify-center`}>
-                    <img
-                        className={`absolute left-0 w-full bottom-0 hidden xl:block`}
+                    <img  
+                        className={`absolute z-0 left-0 w-full bottom-0 hidden xl:block`}
                         src={`/backgrounds/home-2.png`}
                     />
                     <img

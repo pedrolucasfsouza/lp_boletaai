@@ -62,7 +62,7 @@ export function Header({}: HeaderProps) {
         } p-4 xl:p-40 !py-4 z-[100] h-[60px] xl:h-[72px] transition-all top-0 left-0 ${
           isMenuOpen &&
           `!items-start ${
-            scrollPosition > 72 ? `!bg-[#202637]/70 backdrop-blur` : `!bg-[#202637]/70`
+            scrollPosition > 72 ? `!bg-[#202637]/70 backdrop-blur` : `!bg-[#202637]/70 backdrop-blur`
           } !h-[450px] z-[5000] rounded-b-xl`
         }`}
       >
@@ -223,13 +223,13 @@ export function Header({}: HeaderProps) {
                     <>
                       <Link href={`/`}>
                         <Flex
-                          className={`items-center gap-2 cursor-pointer  [&>svg>path]:stroke-gray_1 [&>svg>path]:hover:stroke-blue_primary [&>p]:hover:!text-blue_primary`}
+                          className={`items-center gap-2 cursor-pointer  [&>svg>path]:stroke-white [&>svg>path]:hover:stroke-blue_primary [&>p]:hover:!text-blue_primary`}
                         >
                           <Text
                             className={`h1-semibold ${
                               scrollPosition > 72
                                 ? `!text-white`
-                                : `!text-gray_1`
+                                : `!text-white`
                             }`}
                           >
                             Início
@@ -240,36 +240,36 @@ export function Header({}: HeaderProps) {
 
                       <Link href={`/nossos-servicos`}>
                         <Flex
-                          className={`items-center gap-2 cursor-pointer  [&>svg>path]:stroke-gray_1 [&>svg>path]:hover:stroke-blue_primary [&>p]:hover:!text-blue_primary`}
+                          className={`items-center gap-2 cursor-pointer  [&>svg>path]:stroke-white [&>svg>path]:hover:stroke-blue_primary [&>p]:hover:!text-blue_primary`}
                         >
                           <Text
                             className={`h1-semibold ${
                               scrollPosition > 72
                                 ? `!text-white`
-                                : `!text-gray_1`
+                                : `!text-white`
                             }`}
                           >
                             Nossos serviços
                           </Text>
                         </Flex>
                       </Link>
-                      <Flex className={`w-full h-[1px] bg-gray_3`} />
+                      <Flex className={`w-full h-[1px] bg-white`} />
                       <Link href={`/quem-somos`}>
                         <Flex
-                          className={`items-center gap-2 cursor-pointer [&>svg>g>path]:!fill-gray_1 [&>svg>g>path]:hover:!fill-blue_primary [&>p]:hover:!text-blue_primary`}
+                          className={`items-center gap-2 cursor-pointer [&>svg>g>path]:!fill-white [&>svg>g>path]:hover:!fill-blue_primary [&>p]:hover:!text-blue_primary`}
                         >
                           <Text
                             className={`h1-semibold ${
                               scrollPosition > 72
                                 ? `!text-white`
-                                : `!text-gray_1`
+                                : `!text-white`
                             }`}
                           >
                             Quem somos
                           </Text>
                         </Flex>
                       </Link>
-                      <Flex className={`w-full h-[1px] bg-gray_3`} />
+                      <Flex className={`w-full h-[1px] bg-white`} />
 
                       <Link
                         href={`${
@@ -278,7 +278,7 @@ export function Header({}: HeaderProps) {
                         }/login`}
                       >
                         <Flex
-                          className={`items-center gap-2 cursor-pointer [&>svg>g>path]:!fill-gray_1 ${
+                          className={`items-center gap-2 cursor-pointer [&>svg>g>path]:!fill-white ${
                             scrollPosition > 72
                               ? `[&>svg>path]:!fill-white`
                               : ``
@@ -289,7 +289,7 @@ export function Header({}: HeaderProps) {
                             className={`h1-semibold ${
                               scrollPosition > 72
                                 ? `!text-white`
-                                : `!text-gray_1`
+                                : `!text-white`
                             }`}
                           >
                             Login
